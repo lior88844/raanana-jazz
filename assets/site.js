@@ -155,9 +155,9 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
 // ---------- render helpers ----------
 // stickers on show photos: free entry comes from s.free, the rest from s.tags
 const STICKERS = { free: ['הכניסה חופשית', 'Free entry'], kids20: ['הופעת ילדים · 20 ₪ בלבד', 'Kids’ show · only ₪20'],
-  original: ['הפקת מקור', 'Original production'], premiere: ['הופעת בכורה', 'Premiere'], screening: ['הקרנת בכורה', 'Premiere screening'] };
+  original: ['הפקת מקור', 'Original production'], premiere: ['הופעת בכורה', 'Premiere'], screening: ['הקרנת בכורה', 'Premiere screening'], soldout: ['SOLD OUT', 'SOLD OUT'] };
 const stickers = s => {
-  const keys = (s.free ? ['free'] : []).concat(s.tags || []);
+  const keys = (s.soldout ? ['soldout'] : []).concat(s.free ? ['free'] : [], s.tags || []);
   return keys.length ? `<span class="stk-wrap${s.stkLow ? ' low' : ''}${s.stkLow === 'left' ? ' left' : ''}">${keys.map(k => `<span class="stk stk-${k}">${L(...STICKERS[k])}</span>`).join('')}</span>` : '';
 };
 const freeTag = `<span class="free">${L('כניסה חופשית', 'Free entry')}</span>`;
@@ -171,7 +171,7 @@ function renderSchedule(el) {
         <div class="slot"><time>${s.time}</time><div>
           <button type="button" class="t" data-show="${s.id}" aria-haspopup="dialog">${tr(s, 'title')}</button>
           <div class="v">${tr(s, 'sub') || tr(s, 'venue')}${s.free ? freeTag : ''}${s.kids ? kidsTag : ''}</div>
-          ${s.slug && !s.free ? `<a class="tix" href="${T(s.slug)}" ${ext}>${L('לכרטיסים', 'Tickets')} ${ARROW}</a>` : ''}
+          ${s.soldout ? `<span class="tix sold">SOLD OUT</span>` : s.slug && !s.free ? `<a class="tix" href="${T(s.slug)}" ${ext}>${L('לכרטיסים', 'Tickets')} ${ARROW}</a>` : ''}
         </div></div>`).join('')}
       ${d.pass ? `<a class="pass" href="${T(d.pass)}" ${ext}>${L('לרכישת פס יומי', 'Buy a day pass')} ${ARROW}</a>` : ''}
     </div>`).join('');
@@ -231,7 +231,7 @@ function renderSpotlight(el) {
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
   // split card: the photo in the same 16:9 frame as the show preview (same focus point) on one side, the show's details on a panel in its day colour (nothing covers the photo)
   const big = s => img(s.img.replace(/\.jpe?g$/, '-1600.webp'));
-  const tags = s => (s.free ? ['free'] : []).concat(s.tags || []).map(k => `<span class="stk stk-${k}">${L(...STICKERS[k])}</span>`).join('');
+  const tags = s => (s.soldout ? ['soldout'] : []).concat(s.free ? ['free'] : [], s.tags || []).map(k => `<span class="stk stk-${k}">${L(...STICKERS[k])}</span>`).join('');
   const DOTS = 7;                                               // only a short window of dots, sliding with the current show
   el.innerHTML = `<div class="sp-stage">${order.map((s, i) => `<article class="sp-card d-${s.day}${i ? '' : ' on'}" aria-hidden="${!!i}">
       <div class="sp-ph">${s.img ? `<img src="${big(s)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"${s.pos ? ` style="object-position:${s.pos}"` : ''}>` : `<span class="sp-logo d-${s.day}"></span>`}</div>
@@ -946,6 +946,7 @@ function showHtml(s) {
   }).join('');
   const tickets = s.free
     ? `<span class="sb-soon">${L('כניסה חופשית, על בסיס מקום פנוי', 'Free entry, first come, first served')}</span>`
+    : s.soldout ? `<span class="sb-soon sb-sold">SOLD OUT · ${L('אזלו הכרטיסים', 'Sold out')}</span>`
     : s.slug ? `<a class="btn primary" href="${T(s.slug)}" ${ext}>${L('לכרטיסים', 'Tickets')} ${ARROW}</a>`
     : `<span class="sb-soon">${L('הכרטיסים יעלו למכירה בקרוב', 'Tickets on sale soon')}</span>`;
   return `

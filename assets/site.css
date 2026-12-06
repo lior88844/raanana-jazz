@@ -1428,6 +1428,9 @@ html.a11y-focus :focus { outline: 4px solid #F7CE46 !important; outline-offset: 
 .stk + .stk { rotate: 2deg; }
 .stk-free { background: var(--cool); }
 .stk-kids20 { background: var(--soft); }
+.stk-soldout { background: #3A1A14; color: #F7CE46; letter-spacing: .04em; }
+.slot .tix.sold { border-bottom: 0; background: #3A1A14; color: #F7CE46; padding: 2px 8px; border-radius: 4px; letter-spacing: .04em; }
+.sb-sold { background: #3A1A14; color: #F7CE46; letter-spacing: .03em; }
 .sb-shot .stk { font-size: 16px; padding: 8px 13px 7px; }
 .sb-shot .stk-wrap { inset-block-start: 16px; inset-inline-start: 16px; }
 @media (max-width: 600px) { .stk { font-size: 11px; padding: 5px 8px 4px; } .sb-shot .stk { font-size: 13px; } }
