@@ -1433,7 +1433,8 @@ html.a11y-focus :focus { outline: 4px solid #F7CE46 !important; outline-offset: 
   -webkit-backdrop-filter: grayscale(1) brightness(.92); backdrop-filter: grayscale(1) brightness(.92); }
 .so-ov b { font-family: var(--display); font-weight: 900; font-size: 15cqw; line-height: 1; letter-spacing: .02em; color: #E3261C; white-space: nowrap;
   border: max(3px, 1.1cqw) solid #E3261C; border-radius: 1.4cqw; padding: 1.6cqw 3cqw 1.2cqw; rotate: -12deg; text-shadow: 0 2px 12px rgba(0,0,0,.25); direction: ltr; }
-.sb-shot:has(.so-ov) img { filter: grayscale(1); }
+.sb-shot:has(.so-ov) img { filter: grayscale(1) brightness(.92); }
+.sb-shot .so-ov { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .slot .tix.sold { border-bottom: 0; background: #3A1A14; color: #F7CE46; padding: 2px 8px; border-radius: 4px; letter-spacing: .04em; }
 .sb-sold { background: #3A1A14; color: #F7CE46; letter-spacing: .03em; }
 .sb-shot .stk { font-size: 16px; padding: 8px 13px 7px; }
