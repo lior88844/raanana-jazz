@@ -157,8 +157,9 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
 const STICKERS = { free: ['הכניסה חופשית', 'Free entry'], kids20: ['הופעת ילדים · 20 ₪ בלבד', 'Kids’ show · only ₪20'],
   original: ['הפקת מקור', 'Original production'], premiere: ['הופעת בכורה', 'Premiere'], screening: ['הקרנת בכורה', 'Premiere screening'], soldout: ['SOLD OUT', 'SOLD OUT'] };
 const stickers = s => {
-  const keys = (s.soldout ? ['soldout'] : []).concat(s.free ? ['free'] : [], s.tags || []);
-  return keys.length ? `<span class="stk-wrap${s.stkLow ? ' low' : ''}${s.stkLow === 'left' ? ' left' : ''}">${keys.map(k => `<span class="stk stk-${k}">${L(...STICKERS[k])}</span>`).join('')}</span>` : '';
+  const keys = (s.free ? ['free'] : []).concat(s.tags || []);
+  const so = s.soldout ? '<span class="so-ov" aria-label="SOLD OUT"><b>SOLD OUT</b></span>' : '';
+  return so + (keys.length ? `<span class="stk-wrap${s.stkLow ? ' low' : ''}${s.stkLow === 'left' ? ' left' : ''}">${keys.map(k => `<span class="stk stk-${k}">${L(...STICKERS[k])}</span>`).join('')}</span>` : '');
 };
 const freeTag = `<span class="free">${L('כניסה חופשית', 'Free entry')}</span>`;
 const kidsTag = `<span class="free kids">${L('לכל המשפחה', 'For families')}</span>`;
