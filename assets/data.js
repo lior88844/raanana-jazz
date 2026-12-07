@@ -185,7 +185,7 @@ const SHOWS = [
     cast: ["יונתן אבישי – פסנתר · מאיו שבירו – צ'לו · הדר נויברג – חליל · יונתן אלבלק – גיטרה · רוני עברין – כלי הקשה · שחר חזיזה – תופים"],
     cast_en: ["Yonatan Avishai – piano · Mayu Shviro – cello · Hadar Noiberg – flute · Yonatan Albalak – guitar · Roni Ivrin – percussion · Shahar Haziza – drums"],
     img: "2026-avishai.jpg", pos: "50% 8%", credit: "יוסי צבקר", credit_en: "Yossi Zwecker", yt: ["GHyIgCWd2SM", "lc9aN0fH4zA"] , slug: "event/32062" },
-  { id: "cyrille", soldout: true, day: "fri", time: "21:00", dur: 75,
+  { id: "cyrille", day: "fri", time: "21:00", dur: 75,
     venue: "Jazz Corner", venue_en: "Jazz Corner",
     title: "Cyrille Aimée (צרפת)", title_en: "Cyrille Aimée (France)",
     sub: "מלכת הג'אז הווקאלי של דורנו", sub_en: "The queen of vocal jazz of our time",
