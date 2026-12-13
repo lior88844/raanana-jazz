@@ -1625,7 +1625,8 @@ html.a11y-still .t-strip { overflow-x: auto; }
    in the colour of the page's paper */
 .ty-big { position: absolute; z-index: 2; inset-inline: 0; top: calc(var(--top) + var(--rh)); transform: translateY(-50%);
   margin: 0; padding: 0 12px; text-align: center; font-family: var(--display); font-weight: 900; line-height: .82;
-  --ty: clamp(84px, 24.9vw, 540px); font-size: var(--ty); letter-spacing: -.02em; color: var(--white); pointer-events: none; }
+  --ty: clamp(84px, 24.9vw, 540px); font-size: var(--ty); letter-spacing: -.02em; color: var(--white); pointer-events: none;
+  text-shadow: 0 .02em .07em rgba(0,0,0,.45); }
 [lang="en"] .ty-big { --ty: clamp(60px, 15vw, 290px); }
 .ty-text .ty-when { font-size: 17px; font-weight: 700; color: var(--red-ink); margin: -8px 0 26px; }
 .ty-when bdi { font-family: var(--latin); }

@@ -54,7 +54,7 @@ const NAV_MAIN = [
 const NAV_SUB = [
   ['about.html', 'אודות', 'About'],
   ['workshops.html', 'סדנאות', 'Workshops'],
-  ['tickets.html', 'כרטיסים ופסים', 'Tickets + Passes'],
+  ...(SITE.over ? [] : [['tickets.html', 'כרטיסים ופסים', 'Tickets + Passes']]),
   ['guide.html#faq', 'שאלות נפוצות', 'FAQ'],
   ['contact.html', 'צור קשר', 'Contact'],
 ];
@@ -122,7 +122,7 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
   <div class="ctas"><a href="${CTA()[0]}" class="btn primary">${CTA()[1]}</a></div>
   <div class="fcols">
     <div><h2>${L('הפסטיבל', 'Festival')}</h2><a href="${page('lineup.html')}">${L('לוח הופעות', 'Line-up')}</a><a href="${page('festival-2026.html')}">${L('מהדורות קודמות', 'Past Editions')}</a><a href="${page('venue.html')}">${L('המתחם', 'The Venue')}</a><a href="${page('guide.html')}">${L('מידע למבקרים', 'Visitor info')}</a></div>
-    <div><h2>${L('השתתפות', 'Get involved')}</h2><a href="${page('workshops.html')}">${L('סדנאות', 'Workshops')}</a><a href="${page('tickets.html')}">${L('כרטיסים ופסים', 'Tickets + Passes')}</a></div>
+    <div><h2>${L('השתתפות', 'Get involved')}</h2><a href="${page('workshops.html')}">${L('סדנאות', 'Workshops')}</a>${SITE.over ? '' : `<a href="${page('tickets.html')}">${L('כרטיסים ופסים', 'Tickets + Passes')}</a>`}</div>
     <div><h2>${L('עלינו', 'About')}</h2><a href="${page('about.html')}">${L('אודות', 'About us')}</a><a href="${page('guide.html#faq')}">${L('שאלות נפוצות', 'FAQ')}</a><a href="${page('contact.html')}">${L('צור קשר', 'Contact')}</a><a href="${page('accessibility.html')}">${L('הצהרת נגישות', 'Accessibility statement')}</a><a href="${page('privacy.html')}">${L('מדיניות פרטיות', 'Privacy policy')}</a><a href="${page('terms.html')}">${L('תנאי שימוש', 'Terms of use')}</a>${langBtn('')}<p>${L(SITE.venueName, 'Raanana Pais Music Center')}</p></div>
   </div>
   <div class="copy">© ${SITE.year} website by Lior Doron · graphic design by Dekel Hevroni</div>
@@ -1235,7 +1235,7 @@ function stickyCta() {
 }
 
 // The fixed logo and menu icon are white; over a light section they switch to charcoal.
-const DARK_SECTIONS = '.hero, .page-hero, .hero-photo, .passes, .partners, .footer, .cta-band, .topbar';
+const DARK_SECTIONS = '.hero, .page-hero, .hero-photo, .passes, .partners, .footer, .cta-band, .topbar, .pr-row';
 function chromeContrast() {
   const brand = document.querySelector('.brand');
   if (!brand) return;
@@ -1252,7 +1252,22 @@ function chromeContrast() {
   check();
 }
 
+// After the festival (SITE.over) nothing leads to the ticket site any more: buy buttons and links to it are
+// taken out wherever they are drawn (line-up, show windows, passes…). Links that only name the site in the
+// privacy/terms text (their text is the address itself) stay.
+function noTickets() {
+  if (!SITE.over || !SITE.tickets) return;
+  // the ticket site, and buttons to our own tickets page
+  const sel = `a[href^="${SITE.tickets}"], a.btn[href$="/tickets"], a.btn[href*="tickets.html"], a.btn[href*="/tickets#"], .g-more a[href*="tickets"]`;
+  const sweep = root => root && root.querySelectorAll && [...(root.matches?.(sel) ? [root] : []), ...root.querySelectorAll(sel)]
+    .forEach(a => { if (!a.textContent.includes('tickets.raanana')) a.remove(); });
+  sweep(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'attributes' ? sweep(m.target) : m.addedNodes.forEach(sweep)))
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+}
+
 addEventListener('DOMContentLoaded', () => {
+  noTickets();
   chromeContrast();
   a11yMenu();
   heroVideo();

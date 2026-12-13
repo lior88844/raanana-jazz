@@ -259,7 +259,7 @@ def page_lineup(t, P, A):
                   t('שלושה ימים, חמש במות, 20 הופעות, סרט בהקרנת בכורה וג׳אם סשן בכל לילה – מבוקר לילדים ועד הופעות הלילה ב־<bdi>Jazz Corner</bdi>. לחצו על הופעה לכל הפרטים.',
                     'Three days, five stages, 20 shows, a premiere film screening and a jam session every night – from children’s mornings to late nights at Jazz Corner. Tap a show for the full details.'),
                   f'<a href="{P("guide.html")}" class="btn primary">{t("מידע למבקרים", "Visitor info")}</a>'
-                  f'<a href="{P("tickets.html")}" class="btn ghost">{t("כרטיסים", "Tickets")} {A}</a>') + f'''
+                  + ('' if (DATA or {}).get('SITE', {}).get('over') else f'<a href="{P("tickets.html")}" class="btn ghost">{t("כרטיסים", "Tickets")} {A}</a>')) + f'''
 <section class="wrap section lu">
   <h2 class="sec-h">{t('האמנים', 'The artists')}</h2>
   <p>{t('לחצו על שם כדי לראות את כל פרטי ההופעה.', 'Tap a name for the full details of the show.')}</p>
@@ -544,6 +544,15 @@ def tickets_html(t):
 
 
 def page_tickets(t, P, A):
+    if (DATA or {}).get('SITE', {}).get('over'):
+        # the festival is over: no ticket sales, the page points to the photos
+        return dict(
+            title=t('כרטיסים', 'Tickets'),
+            desc=t('פסטיבל הג׳אז רעננה 2026 הסתיים.', 'The 2026 Raanana Jazz Festival is over.'),
+            body=hero(t('<bdi dir="ltr">10–12</bdi> בדצמבר 2026', '10–12 December 2026'), t('הפסטיבל הסתיים', 'The festival is over'), '',
+                      t('תודה שהייתם איתנו! מכירת הכרטיסים לפסטיבל 2026 הסתיימה. נתראה בשנה הבאה.',
+                        'Thank you for being with us! Ticket sales for the 2026 festival have closed. See you next year.'),
+                      f'<a href="{P("festival-2026.html")}" class="btn primary">{t("לתמונות מהפסטיבל", "Festival photos")} {A}</a>'))
     return dict(
         title=t('כרטיסים', 'Tickets'),
         desc=t('כרטיסים לפסטיבל הג׳אז רעננה 2026.', 'Tickets for the 2026 Raanana Jazz Festival.'),
@@ -764,6 +773,8 @@ def page_guide(t, P, A):
       </div>
       <p class="g-more"><a href="{P('venue.html')}#map">{t('למפת המתחם והבמות', 'Venue map and stages')} {A}</a></p>"""),
         ('tickets', t('כרטיסים', 'Tickets'), t('כרטיסים ופסים', 'Tickets and passes'), f"""
+      <p>{t('הפסטיבל של 2026 הסתיים ומכירת הכרטיסים נסגרה. נתראה בשנה הבאה!', 'The 2026 festival is over and ticket sales have closed. See you next year!')}</p>
+      <p class="g-more"><a href="{P('festival-2026.html')}">{t('לתמונות מהפסטיבל', 'Festival photos')} {A}</a></p>""" if (DATA or {}).get('SITE', {}).get('over') else f"""
       <p>{t(f'אפשר לקנות כרטיס להופעה אחת, <a href="{P("tickets.html")}"><b>פס יומי</b></a> לכל מופעי היום, או <a href="{P("tickets.html")}"><b>פס רחב</b></a> לכל הופעות הערב בשלושת הימים.',
             f'You can buy a ticket for one show, a <a href="{P("tickets.html")}"><b>day pass</b></a> for all of that day’s shows, or a <a href="{P("tickets.html")}"><b>Wide Pass</b></a> for every evening show on all three days.')}</p>
       <p>{t('חלק מהמופעים בכניסה חופשית – הם מסומנים בלוח ההופעות.', 'Some shows are free – they are marked in the line-up.')}</p>
@@ -786,6 +797,7 @@ def page_guide(t, P, A):
     ig = 'https://www.instagram.com/world.jazz.music/'
     faq = [
         (t('כרטיסים', 'Tickets'), [
+    ] + ([] if (DATA or {}).get('SITE', {}).get('over') else [
             (t('איפה קונים כרטיסים?', 'Where do I buy tickets?'),
              t('<a data-href="tickets" target="_blank" rel="noopener">לרכישת כרטיסים</a>',
                '<a data-href="tickets" target="_blank" rel="noopener">Buy tickets</a>')),
@@ -795,6 +807,7 @@ def page_guide(t, P, A):
             (t('יש פס לכל ערבי הפסטיבל?', 'Is there a pass for every festival evening?'),
              t('כן – הפס הרחב: כל הופעות הערב בשלושת ימי הפסטיבל, מחמש ועד השעות הקטנות. לא כולל את מופעי הילדים, ההרצאה והסרט. <a data-href="fullpass" target="_blank" rel="noopener">לרכישת פס רחב</a>',
                'Yes – the Wide Pass: every evening show on all three festival days, from 5 pm into the small hours. It does not include the children’s shows, the talk or the film. <a data-href="fullpass" target="_blank" rel="noopener">Buy a Wide Pass</a>')),
+    ]) + [
             (t('אפשר לבטל כרטיס?', 'Can I cancel a ticket?'),
              t(f'כן. ניתן לבטל את רכישת הכרטיסים עד שבוע לפני מועד המופע. הביטול יתבצע בהתאם לדמי ביטול בגובה 5% מסכום העסקה. לביטול – <a href="{P("contact.html")}">פנו אלינו</a>.',
                f'Yes. Tickets can be cancelled up to one week before the show, with a cancellation fee of 5% of the purchase amount. To cancel, <a href="{P("contact.html")}">contact us</a>.')),
@@ -1046,7 +1059,7 @@ def ld_json(lang, name):
                  'location': dict(PLACE, name=PLACE['name'] + ' – ' + pick(s, 'venue')), 'url': f"{site}lineup#{s['id']}", 'organizer': org}
             if pick(s, 'sub'): e['description'] = pick(s, 'sub')
             if s.get('img'): e['image'] = imgurl(s['img'])
-            if s.get('slug') and not s.get('free'): e['offers'] = {'@type': 'Offer', 'url': DATA['SITE']['tickets'] + s['slug'], 'availability': 'https://schema.org/InStock'}
+            if s.get('slug') and not s.get('free') and not DATA['SITE'].get('over'): e['offers'] = {'@type': 'Offer', 'url': DATA['SITE']['tickets'] + s['slug'], 'availability': 'https://schema.org/InStock'}
             evs.append(e)
         data = {'@context': 'https://schema.org', '@graph': evs}
     return '<script type="application/ld+json">' + _json.dumps(data, ensure_ascii=False) + '</script>'
