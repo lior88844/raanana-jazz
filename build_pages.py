@@ -260,7 +260,21 @@ def page_lineup(t, P, A):
                     'Three days, five stages, 20 shows, a premiere film screening and a jam session every night – from children’s mornings to late nights at Jazz Corner. Tap a show for the full details.'),
                   f'<a href="{P("guide.html")}" class="btn primary">{t("מידע למבקרים", "Visitor info")}</a>'
                   + ('' if (DATA or {}).get('SITE', {}).get('over') else f'<a href="{P("tickets.html")}" class="btn ghost">{t("כרטיסים", "Tickets")} {A}</a>')) + f'''
-<section class="wrap section lu">
+''' + (f'''<section class="wrap section">
+  <h2 class="sec-h">{t('כל ההופעות', 'All shows')}</h2>
+  <div class="daytabs" role="tablist">
+    <button class="on" data-day="">{t('כל הימים', 'All days')}</button>
+    <button data-day="thu">{t('חמישי 10.12', 'Thu 10.12')}</button>
+    <button data-day="fri">{t('שישי 11.12', 'Fri 11.12')}</button>
+    <button data-day="sat">{t('שבת 12.12', 'Sat 12.12')}</button>
+  </div>
+  <div class="showlist" id="showlist" data-render="showlist"></div>
+</section>
+<section class="wrap section">
+  <h2 class="sec-h">{t('לו״ז לפי במות', 'Timetable by stage')}</h2>
+  <div data-render="timetable"></div>
+</section>
+''' if (DATA or {}).get('SITE', {}).get('over') else f'''<section class="wrap section lu">
   <h2 class="sec-h">{t('האמנים', 'The artists')}</h2>
   <p>{t('לחצו על שם כדי לראות את כל פרטי ההופעה.', 'Tap a name for the full details of the show.')}</p>
   <div data-render="cloud"></div>
@@ -280,6 +294,7 @@ def page_lineup(t, P, A):
   </div>
   <div class="showlist" id="showlist" data-render="showlist"></div>
 </section>
+''') + f'''
 <section class="cta-band">
   <h2>{t('לפני שמגיעים', 'Before you go')}</h2>
   <p>{t('הגעה, חניה, משפחות, נגישות ושאלות נפוצות – הכל בעמוד אחד.', 'Getting here, parking, families, accessibility and FAQ – all on one page.')}</p>

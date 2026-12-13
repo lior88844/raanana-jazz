@@ -32,6 +32,9 @@ const OTHER_BASE = ROOT + (EN ? '/' : '/en/');
 const ARROW = `<i class="arr" aria-hidden="true">${EN ? '→' : '←'}</i>`;
 
 const T = slug => SITE.tickets + slug;
+// after the festival no show or pass offers tickets, so no ticket button is drawn anywhere
+if (SITE.over) document.documentElement.classList.add('over');
+if (SITE.over) { SHOWS.forEach(s => { delete s.slug; }); DAYS.forEach(d => { delete d.pass; }); delete SITE.dayPass; delete SITE.fullPass; }
 const ext = 'target="_blank" rel="noopener"';
 const dayOf = (id, list = DAYS) => list.find(d => d.id === id);
 const dayName = d => (EN ? d.name_en : 'יום ' + d.name);
@@ -947,7 +950,8 @@ function showHtml(s) {
     const m = q.match(/^(.*[”"])\s*–\s*(.+)$/);
     return m ? `<blockquote><p>${esc(m[1])}</p><cite>${esc(m[2])}</cite></blockquote>` : `<blockquote><p>${esc(q)}</p></blockquote>`;
   }).join('');
-  const tickets = s.free
+  const tickets = SITE.over ? ''
+    : s.free
     ? `<span class="sb-soon">${L('כניסה חופשית, על בסיס מקום פנוי', 'Free entry, first come, first served')}</span>`
     : s.soldout ? `<span class="sb-soon sb-sold">SOLD OUT · ${L('אזלו הכרטיסים', 'Sold out')}</span>`
     : s.slug ? `<a class="btn primary" href="${T(s.slug)}" ${ext}>${L('לכרטיסים', 'Tickets')} ${ARROW}</a>`
@@ -1244,7 +1248,7 @@ function chromeContrast() {
     queued = false;
     const r = brand.getBoundingClientRect();
     const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-      .find(el => !brand.contains(el) && !el.closest('.socials-fixed, .totop, .sticky-cta'));
+      .find(el => !brand.contains(el) && !el.closest('.socials-fixed, .totop, .sticky-cta, .ty-cta'));
     document.body.classList.toggle('chrome-dark', !(under && under.closest(DARK_SECTIONS)));
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
