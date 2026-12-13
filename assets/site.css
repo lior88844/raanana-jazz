@@ -1618,3 +1618,44 @@ html.a11y-still .t-strip { overflow-x: auto; }
   .free-in { padding-top: 165px; }
   .free-in .ill-bass { height: 128px; top: 24px; }
 }
+
+/* ---------- Home after the festival (SITE.over): one piece – a huge "thank you", then photos and the letter in one flow ---------- */
+.thanks { --rh: clamp(170px, 24vw, 330px); --g: 0px; --top: 0px; --ty: clamp(84px, 24.9vw, 540px); position: relative; padding: var(--top) 0 0; overflow: hidden; }
+/* the photos start at the top of the page; the word stands still over the first two rows while they drift under it,
+   in the colour of the page's paper */
+.ty-big { position: absolute; z-index: 2; inset-inline: 0; top: calc(var(--top) + var(--rh)); transform: translateY(-50%);
+  margin: 0; padding: 0 12px; text-align: center; font-family: var(--display); font-weight: 900; line-height: .82;
+  --ty: clamp(84px, 24.9vw, 540px); font-size: var(--ty); letter-spacing: -.02em; color: var(--white); pointer-events: none; }
+[lang="en"] .ty-big { --ty: clamp(60px, 15vw, 290px); }
+.ty-text .ty-when { font-size: 17px; font-weight: 700; color: var(--red-ink); margin: -8px 0 26px; }
+.ty-when bdi { font-family: var(--latin); }
+.prows { direction: ltr; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g, 12px); }
+.pr-row { display: flex; gap: var(--g, 12px); width: max-content; will-change: transform; }
+.pr-tile { flex: none; height: var(--rh, clamp(170px, 24vw, 330px)); aspect-ratio: var(--ar); padding: 0; border: 0; background: rgba(58,26,20,.08); cursor: zoom-in; overflow: hidden; border-radius: 0; }
+.pr-tile img { display: block; width: 100%; height: 100%; transition: transform 600ms var(--ease-out); }
+.pr-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.prows.still .pr-row { width: auto; overflow-x: auto; scrollbar-width: none; }
+@media (hover: hover) and (pointer: fine) { .pr-tile:hover img { transform: scale(1.04); } }
+/* the letter sits between the rows, on the same ground */
+.ty-text { direction: rtl; max-width: 700px; margin: 70px auto; padding: 0 24px; text-align: center; }
+[lang="en"] .ty-text { direction: ltr; }
+.ty-text p { font-size: 19px; line-height: 1.75; margin: 0 0 16px; }
+.ty-text p:first-child { font-size: var(--fs-2); font-weight: 700; line-height: 1.35; margin-bottom: 26px; }
+.ty-text p a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+/* the button stands on the last photos, at the bottom of the page */
+.ty-cta { position: absolute; z-index: 2; inset-inline: 0; bottom: clamp(24px, 4vw, 56px); margin: 0; text-align: center; }
+@media (max-width: 700px) {
+  .ty-text { margin: 50px auto; padding: 0 20px; }
+  .ty-text p { font-size: 17px; }
+}
+
+/* the large view: the show's name under the photo */
+.gal-box figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.gal-cap { font-weight: 700; font-size: 17px; text-align: center; padding-inline: 70px; }
+.gal-cap:empty { display: none; }
+
+/* past editions: switch between years */
+.years { display: flex; justify-content: center; gap: 10px; margin-top: 18px; position: relative; z-index: 1; }
+.years a { font-family: var(--latin); font-weight: 700; font-size: 18px; padding: 6px 18px; border: 2px solid currentColor; color: inherit; text-decoration: none; }
+.years a[aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.lu-more { margin-top: 24px; }

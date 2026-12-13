@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פסטיבל 2026 | פסטיבל הג׳אז רעננה</title>
+<meta name="robots" content="max-image-preview:large">
+<meta name="description" content="פסטיבל הג׳אז רעננה 2026 בתמונות: תמונות נבחרות מההופעות של 10–12 בדצמבר 2026, ולוח ההופעות של אותה שנה.">
+<meta property="og:title" content="פסטיבל 2026 | פסטיבל הג׳אז רעננה">
+<meta property="og:description" content="פסטיבל הג׳אז רעננה 2026 בתמונות: תמונות נבחרות מההופעות של 10–12 בדצמבר 2026, ולוח ההופעות של אותה שנה.">
+<meta property="og:image" content="https://raananajazzfestival.com/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raananajazzfestival.com/festival-2026">
+<link rel="alternate" hreflang="he" href="https://raananajazzfestival.com/festival-2026">
+<link rel="alternate" hreflang="en" href="https://raananajazzfestival.com/en/festival-2026">
+<link rel="alternate" hreflang="x-default" href="https://raananajazzfestival.com/festival-2026">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-512.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/xenon-ruckus.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/album-2026.js?v=4de099085b"></script>
+<link rel="stylesheet" href="/assets/site.css?v=4de099085b">
+<script>document.documentElement.classList.add('js')</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2217457268722823');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2217457268722823&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<main id="main">
+<section class="page-hero grain">
+  <div class="eyebrow">מהדורות קודמות</div>
+  <h1>פסטיבל 2026</h1>
+  <nav class="years" aria-label="מהדורות"><a href="/festival-2026" aria-current="page">2026</a><a href="/festival-2025">2025</a></nav><p class="lead">10–12 בדצמבר 2026: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – תמונות נבחרות מההופעות.</p>
+  
+</section>
+
+<section class="wrap section" id="gallery" aria-labelledby="gal-h">
+  <h2 class="sec-h" id="gal-h">תמונות מהפסטיבל</h2>
+  <p>לחצו על תמונה כדי לראות אותה בגדול.</p>
+  <div id="gal2026"></div>
+</section>
+<section class="wrap section" aria-labelledby="lu26-h">
+  <h2 class="sec-h" id="lu26-h">מי הופיע ב־2026</h2>
+  <div class="schedule" id="lineup2026"></div>
+  <p class="lu-more"><a class="btn ghost" href="/lineup">לוח ההופעות המלא של 2026 <i class="arr" aria-hidden="true">←</i></a></p>
+</section>
+
+</main>
+
+<script src="/assets/data.js?v=4de099085b"></script>
+<script src="/assets/site.js?v=4de099085b"></script>
+<script>
+  document.getElementById('lineup2026').innerHTML = DAYS.map(d => `
+    <div class="daycol">
+      <header><h3>${dayName(d)}</h3><span>${d.date}</span></header>
+      ${SHOWS.filter(s => s.day === d.id && !s.every && !s.repeat).map(s => `
+        <div class="slot"><time>${s.time}</time><div><div class="t">${tr(s, 'title')}</div><div class="v">${tr(s, 'venue')}</div></div></div>`).join('')}
+    </div>`).join('');
+  renderGallery(document.getElementById('gal2026'), window.ALBUM_2026, 'album-2026', [800, 1600]);
+</script>
+</body>
+</html>

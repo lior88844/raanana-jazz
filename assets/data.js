@@ -33,10 +33,9 @@ const SITE = {
   logoDark: '/images/logo-dark.png',  // charcoal version for light backgrounds (menu)
   program: '/images/program-2025.png',
   // the strip above the top bar; set to null to hide it
-  notice: {
-    he: 'פס רחב במכירה – כל הופעות הערב, שלושה ימים', en: 'Wide Pass on sale – every evening show, all three days',
-    link: 'לרכישה', link_en: 'Buy now', href: 'https://tickets.raanana.muni.il/season/2122',
-  },
+  notice: null,
+  // the 2026 festival is over: home = thank-you + photos, ticket buttons lead to the photos (festival-2026.html)
+  over: true,
 };
 
 // ---------- Festival 2026 (10–12.12.2026) ----------

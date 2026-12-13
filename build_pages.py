@@ -173,111 +173,36 @@ def passes_box(t, P, A):
 
 
 # ---------------------------------------------------------------- pages
+THANKS_HE = [
+    'שלושה ימים, חמש במות ואינספור רגעים של מוזיקה – פסטיבל World Jazz Music רעננה 2026 הסתיים, והצלילים עוד מתנגנים לנו בראש.',
+    'תודה לאמניות ולאמנים שעלו לבמה ונתנו את כל הלב, מהתו הראשון ביום חמישי ועד האחרון במוצאי שבת. תודה לנגניות ולנגנים הצעירים מהארץ ומהעולם, שלמדו בסדנאות עם אמני הפסטיבל ועלו בשבת לבמה במופע משותף – והזכירו לנו איך שפה מוזיקלית אחת מחברת בין תרבויות. תודה לצוותי ההפקה וההפעלה, שעבדו מסביב לשעון כדי שהכול ייראה פשוט מדהים. תודה לעיריית רעננה ולמרכז פיס למוזיקה על הבית שאירח את הפסטיבל, למפעל הפיס ולכלי זמר על התמיכה, ולמשרד החינוך על העזרה בסדנאות.',
+    'ותודה גדולה לכם, הקהל – שבאתם, הקשבתם, רקדתם ונשארתם עד הסוף. התמונות מהפסטיבל כבר מחכות לכם <a href="{album}">באלבום</a>. נתראה בשנה הבאה!',
+]
+THANKS_EN = [
+    'Three days, five stages and countless moments of music – World Jazz Music Raanana 2026 is over, and the sounds are still playing in our heads.',
+    'Thank you to the artists who took the stage and gave it their whole heart, from the first note on Thursday to the last one on Saturday night. Thank you to the young musicians from Israel and abroad who studied in the workshops with the festival artists and went on stage together on Saturday – reminding us how one musical language connects cultures. Thank you to the production and operations crews, who worked around the clock so that everything would look simply amazing. Thank you to the Raanana Municipality and the Pais Music Center for the home that hosted the festival, to Mifal HaPais and Kley Zemer for their support, and to the Ministry of Education for its help with the workshops.',
+    'And a big thank you to you, our audience – for coming, listening, dancing and staying till the end. The festival photos are already waiting for you in the <a href="{album}">album</a>. See you next year!',
+]
+
+
 def page_index(t, P, A):
+    album = P('festival-2026.html')
+    paras = [f'<p>{x.format(album=album)}</p>' for x in t(THANKS_HE, THANKS_EN)]
+    when = f'<p class="ty-when"><bdi dir="ltr">10–12.12.2026</bdi> · {t("מרכז פיס למוזיקה רעננה", "Raanana Pais Music Center")}</p>'
+    text = paras[0] + when + ''.join(paras[1:])
     return dict(
         title=t('פסטיבל הג׳אז רעננה | Raanana Jazz Festival', 'Raanana Jazz Festival | World Jazz Music'),
-        desc=t('פסטיבל הג׳אז רעננה – World Jazz Music. 10–12 בדצמבר 2026, שלושה ימים של מוזיקה חיה במרכז פיס למוזיקה רעננה.',
-               'Raanana Jazz Festival – World Jazz Music. 10–12 December 2026: three days of live music at the Raanana Pais Music Center.'),
+        desc=t('תודה שהייתם איתנו! פסטיבל World Jazz Music רעננה 2026 הסתיים – תמונות מההופעות של 10–12 בדצמבר 2026 במרכז פיס למוזיקה רעננה.',
+               'Thank you for being with us! World Jazz Music Raanana 2026 is over – photos from the shows of 10–12 December 2026 at the Raanana Pais Music Center.'),
         no_suffix=True,
+        head=f'<script src="/assets/album-2026.js?v={VER}"></script>',
         body=f'''
-<section class="hero grain">
-  <div class="hero-sides" aria-hidden="true">
-    <video class="hero-side side-a" muted loop playsinline preload="none" disablepictureinpicture data-src="/video/hero-side-a-v4.mp4" poster="/video/hero-side-a-v4-poster.jpg"></video>
-    <video class="hero-side side-b" muted loop playsinline preload="none" disablepictureinpicture data-src="/video/hero-side-b-v3.mp4" poster="/video/hero-side-b-v3-poster.jpg" data-offset="1.25"></video>
+<section class="thanks" aria-labelledby="ty-h">
+  <h1 class="ty-big" id="ty-h">{t('תודה', 'Thank you')}</h1>
+  <p class="ty-cta"><a class="btn primary" href="{album}">{t('לכל התמונות ולתוכנית של 2026', 'All the photos and the 2026 line-up')} {A}</a></p>
+  <div class="prows" data-render="photorows" data-rows="4" data-split="2">
+    <div class="ty-text">{text}</div>
   </div>
-  <div class="hero-bg" aria-hidden="true">
-    <video class="hero-vid" muted loop playsinline preload="none" disablepictureinpicture
-      data-desktop="/video/hero-desktop.mp4" data-desktop-poster="/video/hero-desktop-poster.jpg"
-      data-mobile="/video/hero-mobile.mp4" data-mobile-poster="/video/hero-mobile-poster.jpg"></video>
-  </div>
-  <div class="hero-inner">
-    <div>
-      <h1 class="hero-title">
-        <img class="hw hw-fest" src="/images/word-festival-{t('he','en')}.png" width="{t('411','597')}" height="{t('125','90')}" alt="">
-        <span class="logo-dots"><img class="main-logo" src="/images/logo-nodots.png" width="1052" height="794" alt="{t('World Jazz Music – פסטיבל הג׳אז רעננה 2026', 'World Jazz Music – Raanana Jazz Festival 2026')}"><img class="ld ld1" src="/images/logo-dot1.png" alt=""><img class="ld ld2" src="/images/logo-dot2.png" alt=""><img class="ld ld3" src="/images/logo-dot3.png" alt=""></span>
-        <img class="hw hw-raan" src="/images/word-raanana-{t('he','en')}.png" width="{t('416','604')}" height="{t('109','101')}" alt="">
-      </h1>
-      <div class="meta">
-        {t('<img class="hero-date" src="/images/date-he.webp" width="900" height="267" alt="10–12 בדצמבר 2026">', '<img class="hero-date" src="/images/date-en.webp" width="900" height="267" alt="10–12 December 2026">')}
-        <div class="dir"><span>{t('ניהול אומנותי:', 'Artistic director:')}</span> {t('עמית פרידמן', 'Amit Friedman')}</div>
-        <div class="ctas">
-          <a href="{P('tickets.html')}" class="btn primary btn-pass">{t('לכרטיסים', 'Tickets')}</a>
-          <a href="{P('lineup.html')}" class="btn ghost">{t('לוח ההופעות 2026', '2026 line-up')} {A}</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="cd-strip">
-    <div class="cd-in">
-      <p class="cd-label" id="cdLabel">{t('הפסטיבל נפתח בעוד:', 'The festival opens in:')}</p>
-      <div class="countdown" id="countdown" role="timer" aria-labelledby="cdLabel" hidden>
-        <div class="u"><b data-k="d">00</b><small>{t('ימים', 'days')}</small></div>
-        <div class="u"><b data-k="h">00</b><small>{t('שעות', 'hours')}</small></div>
-        <div class="u"><b data-k="m">00</b><small>{t('דקות', 'minutes')}</small></div>
-        <div class="u sec"><b data-k="s">00</b><small>{t('שניות', 'seconds')}</small></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="now-strip" data-render="now" hidden aria-live="polite"></section>
-
-<section class="next" aria-labelledby="next-h">
-  <img class="ill ill-sax" src="/images/ill/dekel-sax.webp" width="800" height="547" alt="" aria-hidden="true" loading="lazy">
-  <h2 id="next-h">{t('פסטיבל 2026', 'Festival 2026')}</h2>
-  <p>{t('שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – אמנים מישראל ומרחבי העולם, הפקות מקור, סדנאות לנגנים צעירים ומופעים לכל המשפחה.',
-        'Three days of jazz and world music at the Raanana Pais Music Center – artists from Israel and around the world, original productions, workshops for young musicians and shows for the whole family.')}</p>
-  <ul class="facts">
-    <li class="f-days"><b data-count>10–12.12</b><span>{t('חמישי – שישי – שבת', 'Thursday – Friday – Saturday')}</span><a class="f-cover" href="{P('lineup.html')}" aria-label="{t('לוח ההופעות', 'Line-up')}"></a></li>
-    <li class="f-shows"><b data-count>20</b><span>{t('הופעות בחמש במות – כולל <bdi>Jazz Corner</bdi>, במת הלילה החדשה', 'shows on five stages – including Jazz Corner, our new late-night stage')}</span><a href="{P('lineup.html')}">{t('ללוח ההופעות', 'See the line-up')} {A}</a></li>
-    <li class="f-work"><b data-count>14–25</b><span>{t('סדנאות למוזיקאים צעירים – ההרשמה פתוחה&nbsp;עד&nbsp;20.11!', 'Workshops for young musicians – sign-up open until 20.11!')}</span><a href="{P('workshops.html')}">{t('על הסדנאות', 'About the workshops')} {A}</a></li>
-  </ul>
-</section>
-
-<section class="onstage" aria-labelledby="onstage-h">
-  <div class="stitle">
-    <h2 id="onstage-h">{t('ההופעות של 2026', 'The 2026 shows')}</h2>
-    <p>{t('<bdi dir="ltr">10–12</bdi> בדצמבר 2026 · לפרטים לחצו על התמונה.', '10–12 December 2026 · click the photo for the details.')}</p>
-  </div>
-  <div class="spot" data-render="spotlight"></div>
-  <div class="dy" data-render="days"></div>
-  <p class="dy-more"><a class="btn primary" href="{P('lineup.html')}">{t('ללו״ז המלא לפי במות', 'Full timetable by stage')} {A}</a></p>
-</section>
-
-<section class="stages" aria-labelledby="stages-h">
-  <div class="stitle">
-    <h2 id="stages-h">{t('חמש במות, מתחם אחד', 'Five stages, one venue')}</h2>
-    <p>{t('הפסטיבל מתקיים במרכז פיס למוזיקה רעננה, רחוב עציון 48.', 'The festival takes place at the Raanana Pais Music Center, 48 Etzion St.')}</p>
-  </div>
-  <div class="vmap" data-render="venuemap"></div>
-  <div class="stage-row" data-render="stages"></div>
-</section>
-
-<section class="free-band" aria-labelledby="free-h" data-render="free"></section>
-
-<section class="tix-box grain" aria-labelledby="tix-h">
-  <span class="ill ill-drum" aria-hidden="true"><img src="/images/ill/dekel-drum.webp" width="600" height="593" alt="" loading="lazy"><img class="sticks" src="/images/ill/dekel-sticks.webp" width="600" height="132" alt="" loading="lazy"></span>
-  <div class="tix-in">
-    <div class="tix-copy">
-      <p class="love">{t('כרטיסים ופסים', 'Tickets and passes')}</p>
-      <h2 id="tix-h" class="big">{t('במכירה', 'On sale')}</h2>
-      <p>{t('פס רחב – כל הופעות הערב בשלושת ימי הפסטיבל, מחמש ועד השעות הקטנות – הוא הדרך המשתלמת ביותר. יש גם פסים יומיים וכרטיסים לכל הופעה.', 'The Wide Pass – every evening show on all three festival days, from 5 pm into the small hours – is the best value. Day passes and single-show tickets are on sale too.')}</p>
-      <div class="ctas">
-        <a data-href="fullpass" target="_blank" rel="noopener" class="btn primary">{t('לרכישת פס רחב', 'Buy a Wide Pass')}</a>
-        <a href="{P('tickets.html')}" class="btn ghost">{t('על הכרטיסים', 'About tickets')} {A}</a>
-      </div>
-    </div>
-    <ul class="tix-opts">
-      <li><a href="{P('lineup.html')}"><b>{t('כרטיס להופעה', 'Single show')}</b><span>{t('לבחור הופעה אחת או כמה', 'Pick one show or a few')}</span>{A}</a></li>
-      <li><a href="{P('tickets.html')}#dp-h"><b>{t('פס יומי', 'Day pass')}</b><span>{t('כל הופעות היום – חמישי, שישי או שבת', 'Every show that day – Thu, Fri or Sat')}</span>{A}</a></li>
-      <li><a data-href="fullpass" target="_blank" rel="noopener"><b>{t('פס רחב', 'Wide Pass')}</b><span>{t('כל הופעות הערב, שלושה ימים – הכי משתלם', 'Every evening show, three days – the best value')}</span>{A}</a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="festival-2025" aria-labelledby="f25-h">
-  {moments_head(t, 'h2')}
-  <section class="river" data-render="moments" aria-label="{t('רגעים מפסטיבל 2025', 'Moments from the 2025 festival')}"></section>
 </section>
 
 <section class="partners" id="partners">
@@ -287,6 +212,43 @@ def page_index(t, P, A):
   <div class="logos" data-render="partners"></div>
 </section>
 ''')
+
+
+def years_nav(t, P, cur):
+    links = ''.join(f'<a href="{P(f"festival-{y}.html")}"' + (' aria-current="page"' if y == cur else '') + f'>{y}</a>' for y in (2026, 2025))
+    return f'<nav class="years" aria-label="{t("מהדורות", "Editions")}">{links}</nav>'
+
+
+def page_2026(t, P, A):
+    return dict(
+        title=t('פסטיבל 2026', 'Festival 2026'),
+        desc=t('פסטיבל הג׳אז רעננה 2026 בתמונות: תמונות נבחרות מההופעות של 10–12 בדצמבר 2026, ולוח ההופעות של אותה שנה.',
+               'The 2026 Raanana Jazz Festival in photos: selected photos from the shows of 10–12 December 2026, and that year’s line-up.'),
+        head=f'<script src="/assets/album-2026.js?v={VER}"></script>',
+        body=hero(t('מהדורות קודמות', 'Past editions'), t('פסטיבל 2026', 'Festival 2026'), '',
+                  t('10–12 בדצמבר 2026: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – תמונות נבחרות מההופעות.',
+                    '10–12 December 2026: three days of jazz and world music at the Raanana Pais Music Center – selected photos from the shows.'),
+                  under=years_nav(t, P, 2026)) + f'''
+<section class="wrap section" id="gallery" aria-labelledby="gal-h">
+  <h2 class="sec-h" id="gal-h">{t('תמונות מהפסטיבל', 'Festival photos')}</h2>
+  <p>{t('לחצו על תמונה כדי לראות אותה בגדול.', 'Tap a photo to see it larger.')}</p>
+  <div id="gal2026"></div>
+</section>
+<section class="wrap section" aria-labelledby="lu26-h">
+  <h2 class="sec-h" id="lu26-h">{t('מי הופיע ב־2026', 'Who played in 2026')}</h2>
+  <div class="schedule" id="lineup2026"></div>
+  <p class="lu-more"><a class="btn ghost" href="{P('lineup.html')}">{t('לוח ההופעות המלא של 2026', 'The full 2026 timetable')} {A}</a></p>
+</section>
+''',
+        script='''<script>
+  document.getElementById('lineup2026').innerHTML = DAYS.map(d => `
+    <div class="daycol">
+      <header><h3>${dayName(d)}</h3><span>${d.date}</span></header>
+      ${SHOWS.filter(s => s.day === d.id && !s.every && !s.repeat).map(s => `
+        <div class="slot"><time>${s.time}</time><div><div class="t">${tr(s, 'title')}</div><div class="v">${tr(s, 'venue')}</div></div></div>`).join('')}
+    </div>`).join('');
+  renderGallery(document.getElementById('gal2026'), window.ALBUM_2026, 'album-2026', [800, 1600]);
+</script>''')
 
 
 def page_lineup(t, P, A):
@@ -340,7 +302,8 @@ def page_past(t, P, A):
                'The 2025 Raanana Jazz Festival in photos: moments from the shows, the audience and the lobby, and that year’s line-up.'),
         body=hero(t('מהדורות קודמות', 'Past editions'), t('פסטיבל 2025', 'Festival 2025'), '',
                   t('18–20 בדצמבר 2025: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – כך זה נראה מהקהל, מהבמה ומהלובי.',
-                    '18–20 December 2025: three days of jazz and world music at the Raanana Pais Music Center – as seen from the audience, the stage and the lobby.')) + f'''
+                    '18–20 December 2025: three days of jazz and world music at the Raanana Pais Music Center – as seen from the audience, the stage and the lobby.'),
+                  under=years_nav(t, P, 2025)) + f'''
 <section class="wrap section" id="gallery" aria-labelledby="gal-h">
   <h2 class="sec-h" id="gal-h">{t('גלריה מהפסטיבל', 'Festival gallery')}</h2>
   <p>{t('לחצו על תמונה כדי לראות אותה בגדול.', 'Tap a photo to see it larger.')}</p>
@@ -1089,7 +1052,7 @@ def ld_json(lang, name):
     return '<script type="application/ld+json">' + _json.dumps(data, ensure_ascii=False) + '</script>'
 
 PAGES = {
-    'index.html': page_index, 'lineup.html': page_lineup, 'festival-2025.html': page_past,
+    'index.html': page_index, 'lineup.html': page_lineup, 'festival-2026.html': page_2026, 'festival-2025.html': page_past,
     'venue.html': page_venue, 'about.html': page_about, 'workshops.html': page_workshops,
     'tickets.html': page_tickets, 'contact.html': page_contact,
     'accessibility.html': page_accessibility, 'guide.html': page_guide, 'privacy.html': page_privacy, 'terms.html': page_terms,

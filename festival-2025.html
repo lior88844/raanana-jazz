@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="preload" href="/assets/fonts/xenon-ruckus.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/site.css?v=rel12070953">
+<link rel="stylesheet" href="/assets/site.css?v=4de099085b">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Meta Pixel Code -->
 <script>
@@ -49,7 +49,7 @@ src="https://www.facebook.com/tr?id=2217457268722823&ev=PageView&noscript=1"></n
 <section class="page-hero grain">
   <div class="eyebrow">מהדורות קודמות</div>
   <h1>פסטיבל 2025</h1>
-  <p class="lead">18–20 בדצמבר 2025: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – כך זה נראה מהקהל, מהבמה ומהלובי.</p>
+  <nav class="years" aria-label="מהדורות"><a href="/festival-2026">2026</a><a href="/festival-2025" aria-current="page">2025</a></nav><p class="lead">18–20 בדצמבר 2025: שלושה ימים של ג׳אז ומוזיקת עולם במרכז פיס למוזיקה רעננה – כך זה נראה מהקהל, מהבמה ומהלובי.</p>
   
 </section>
 
@@ -70,8 +70,8 @@ src="https://www.facebook.com/tr?id=2217457268722823&ev=PageView&noscript=1"></n
 
 </main>
 
-<script src="/assets/data.js?v=rel12070953"></script>
-<script src="/assets/site.js?v=rel12070953"></script>
+<script src="/assets/data.js?v=4de099085b"></script>
+<script src="/assets/site.js?v=4de099085b"></script>
 <script>
   document.getElementById('lineup2025').innerHTML = DAYS_2025.map(d => `
     <div class="daycol">
@@ -80,7 +80,7 @@ src="https://www.facebook.com/tr?id=2217457268722823&ev=PageView&noscript=1"></n
         <div class="slot"><time>${s.time}</time><div><div class="t">${tr(s, 'title')}</div><div class="v">${tr(s, 'venue')}</div></div></div>`).join('')}
     </div>`).join('');
 </script>
-<script src="/assets/gallery-2025.js?v=rel12070953"></script>
+<script src="/assets/gallery-2025.js?v=4de099085b"></script>
 <script>renderGallery(document.getElementById('gal2025'), window.GALLERY_2025, 'gallery-2025');</script>
 </body>
 </html>

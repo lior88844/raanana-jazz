@@ -41,11 +41,13 @@ const img = f => ROOT + '/images/' + f;
 // pretty addresses: 'lineup.html#x' -> 'lineup#x', 'index.html' -> '' (the host serves lineup.html at /lineup)
 const clean = f => f.replace(/(^|\/)index\.html/, '$1').replace(/\.html(?=$|[#?])/, '');
 const page = f => BASE + clean(f);
+// after the festival (SITE.over) the ticket buttons lead to the photos instead
+const CTA = () => SITE.over ? [page('festival-2026.html'), L('לתמונות מהפסטיבל', 'Festival photos')] : [page('tickets.html'), L('לרכישת כרטיסים', 'Buy tickets')];
 
 const NAV_MAIN = [
   ['lineup.html', 'לוח הופעות', 'Line-up'],
   ['guide.html', 'מידע למבקרים', 'Visitor info'],
-  ['festival-2025.html', 'מהדורות קודמות', 'Past Editions'],
+  ['festival-2026.html', 'מהדורות קודמות', 'Past Editions'],
   ['venue.html', 'המתחם', 'The Venue'],
   ['index.html#partners', 'שותפים', 'Partners'],
 ];
@@ -89,7 +91,7 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
   <nav>
     <a href="${page('lineup.html')}">${L('לוח <span>הופעות</span>', 'Line-<span>up</span>')}</a>
     <a href="${page('workshops.html')}">${L('סדנאות', 'Workshops')}</a>
-    <a href="${page('tickets.html')}">${L('רכישת <span>כרטיסים</span>', 'Buy <span>tickets</span>')}</a>
+    ${SITE.over ? `<a href="${page('festival-2026.html')}">${L('תמונות <span>2026</span>', 'Photos <span>2026</span>')}</a>` : `<a href="${page('tickets.html')}">${L('רכישת <span>כרטיסים</span>', 'Buy <span>tickets</span>')}</a>`}
     ${langBtn('lang-switch')}
   </nav>
 </header>
@@ -109,7 +111,7 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
     <b>${L('עקבו אחרינו', 'Follow us')}</b>
     <div>${socials()}</div>
     <small>${L('עדכונים על הפסטיבל הבא באינסטגרם ובפייסבוק', 'News about the next festival on Instagram and Facebook')}</small>
-    <a href="${page('tickets.html')}" class="btn primary dbtn">${L('לרכישת כרטיסים', 'Buy tickets')}</a>
+    <a href="${CTA()[0]}" class="btn primary dbtn">${CTA()[1]}</a>
   </div>
 </nav>`);
 
@@ -117,9 +119,9 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
 <footer class="footer grain">
   <a href="${page('index.html')}"><img class="flogo" src="${SITE.logo}" alt="World Jazz Music"></a>
   <div class="socials">${socials()}</div>
-  <div class="ctas"><a href="${page('tickets.html')}" class="btn primary">${L('לרכישת כרטיסים', 'Buy tickets')}</a></div>
+  <div class="ctas"><a href="${CTA()[0]}" class="btn primary">${CTA()[1]}</a></div>
   <div class="fcols">
-    <div><h2>${L('הפסטיבל', 'Festival')}</h2><a href="${page('lineup.html')}">${L('לוח הופעות', 'Line-up')}</a><a href="${page('festival-2025.html')}">${L('מהדורות קודמות', 'Past Editions')}</a><a href="${page('venue.html')}">${L('המתחם', 'The Venue')}</a><a href="${page('guide.html')}">${L('מידע למבקרים', 'Visitor info')}</a></div>
+    <div><h2>${L('הפסטיבל', 'Festival')}</h2><a href="${page('lineup.html')}">${L('לוח הופעות', 'Line-up')}</a><a href="${page('festival-2026.html')}">${L('מהדורות קודמות', 'Past Editions')}</a><a href="${page('venue.html')}">${L('המתחם', 'The Venue')}</a><a href="${page('guide.html')}">${L('מידע למבקרים', 'Visitor info')}</a></div>
     <div><h2>${L('השתתפות', 'Get involved')}</h2><a href="${page('workshops.html')}">${L('סדנאות', 'Workshops')}</a><a href="${page('tickets.html')}">${L('כרטיסים ופסים', 'Tickets + Passes')}</a></div>
     <div><h2>${L('עלינו', 'About')}</h2><a href="${page('about.html')}">${L('אודות', 'About us')}</a><a href="${page('guide.html#faq')}">${L('שאלות נפוצות', 'FAQ')}</a><a href="${page('contact.html')}">${L('צור קשר', 'Contact')}</a><a href="${page('accessibility.html')}">${L('הצהרת נגישות', 'Accessibility statement')}</a><a href="${page('privacy.html')}">${L('מדיניות פרטיות', 'Privacy policy')}</a><a href="${page('terms.html')}">${L('תנאי שימוש', 'Terms of use')}</a>${langBtn('')}<p>${L(SITE.venueName, 'Raanana Pais Music Center')}</p></div>
   </div>
@@ -1100,7 +1102,7 @@ function showDialogs() {
 buildChrome();
 document.querySelectorAll('[data-render]').forEach(el => {
   const fn = { schedule: renderSchedule, cards: renderCards, featured: renderFeatured, stages: renderStages, spotlight: renderSpotlight, days: renderDays, free: renderFree, now: nowOnStage, showlist: renderShowList, teachers: renderTeachers,
-    people: el => renderTeachers(el, false), 'people-bios': el => renderTeachers(el, false, true), 'teacher-strip': renderTeacherStrip, moments: renderMoments, partners: renderPartners, themes: renderThemePasses,
+    people: el => renderTeachers(el, false), 'people-bios': el => renderTeachers(el, false, true), 'teacher-strip': renderTeacherStrip, moments: renderMoments, photorows: renderPhotoRows, partners: renderPartners, themes: renderThemePasses,
     cloud: renderCloud, timetable: renderTimetable, venuemap: renderVenueMap }[el.dataset.render];
   fn && fn(el);
 });
@@ -1212,7 +1214,7 @@ function countdown() {
 }
 
 function stickyCta() {
-  if (/tickets(\.html)?$/.test(location.pathname)) return;
+  if (SITE.over || /tickets(\.html)?$/.test(location.pathname)) return;
   const btn = document.createElement('a');
   btn.href = page('tickets.html');
   btn.className = 'btn primary sticky-cta';
@@ -1267,16 +1269,17 @@ addEventListener('DOMContentLoaded', () => {
 });
 
 // ---------- photo gallery: small thumbnails in batches, a larger view on click ----------
-// GALLERY_2025 (assets/gallery-2025.js) lists [width, height] per photo; files are images/gallery-2025/NNN-480.webp and NNN-1200.webp
-function renderGallery(el, list, dir) {
+// GALLERY_2025 (assets/gallery-2025.js) lists [width, height] per photo; files are images/gallery-2025/NNN-480.webp and NNN-1200.webp.
+// ALBUM_2026 (assets/album-2026.js) lists [width, height, show id]; files are NNN-800.webp and NNN-1600.webp.
+function renderGallery(el, list, dir, [small, large] = [480, 1200], mix = true) {
   if (!el || !list) return;
   // mix the album: photos are stored in shooting order, so neighbours are near-duplicates of the same show.
   // Step through it with a stride near n/φ (coprime to n) – a fixed order that spreads every show across the whole gallery.
   const n = list.length, gcd = (a, b) => b ? gcd(b, a % b) : a;
   let step = Math.round(n * 0.618); while (gcd(step, n) !== 1) step++;
-  const order = Array.from({ length: n }, (_, k) => (k * step) % n);
+  const order = Array.from({ length: n }, (_, k) => mix ? (k * step) % n : k);
   list = order.map(o => list[o]);
-  const BATCH = 48, file = (i, w) => `${ROOT}/images/${dir}/${String(order[i] + 1).padStart(3, '0')}-${w}.webp`;
+  const BATCH = n <= 60 ? n : 48, file = (i, w) => `${ROOT}/images/${dir}/${String(order[i] + 1).padStart(3, '0')}-${w}.webp`;
   let shown = 0;
   el.innerHTML = `<div class="gal-grid"></div><button type="button" class="btn primary gal-more"></button>`;
   const grid = el.querySelector('.gal-grid'), more = el.querySelector('.gal-more');
@@ -1285,7 +1288,7 @@ function renderGallery(el, list, dir) {
     grid.insertAdjacentHTML('beforeend', list.slice(shown, end).map(([w, h], k) => {
       const i = shown + k;
       return `<button type="button" class="gal-tile" data-i="${i}" aria-label="${L('תמונה', 'Photo')} ${i + 1} ${L('מתוך', 'of')} ${list.length}">
-        <img src="${file(i, 480)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt=""></button>`;
+        <img src="${file(i, small)}" width="${w}" height="${h}" loading="lazy" decoding="async" alt=""></button>`;
     }).join(''));
     shown = end;
     more.hidden = shown >= list.length;
@@ -1293,25 +1296,41 @@ function renderGallery(el, list, dir) {
   };
   add();
   more.addEventListener('click', add);
+  const open = photoBox(list, i => file(i, large));
+  grid.addEventListener('click', e => { const t = e.target.closest('.gal-tile'); if (t) open(+t.dataset.i); });
+}
 
-  // larger view
+// a show name for a caption, in one script only (no Hebrew and English on one line): drop "(country)",
+// and of "Hebrew – English" keep the half written in the page's language
+function capTitle(t) {
+  t = t.replace(/\s*\([^)]*\)\s*$/, '');
+  const he = x => /[\u0590-\u05FF]/.test(x);
+  const parts = t.split(' – ');
+  if (parts.length === 2 && he(parts[0]) !== he(parts[1])) return parts.find(x => he(x) === !EN);
+  return t;
+}
+
+// the large view: one dialog per list, arrows / swipe / keys; a photo of a known show gets that show's name underneath
+function photoBox(list, file) {
   const box = document.createElement('dialog');
   box.className = 'gal-box';
   box.setAttribute('aria-label', L('גלריית תמונות', 'Photo gallery'));
-  box.innerHTML = `<img alt=""><p class="gal-count" aria-live="polite"></p>
+  box.innerHTML = `<figure><img alt=""><figcaption class="gal-cap"></figcaption></figure><p class="gal-count" aria-live="polite"></p>
     <button type="button" class="gal-close" aria-label="${L('סגירה', 'Close')}">✕</button>
     <button type="button" class="gal-prev" aria-label="${L('התמונה הקודמת', 'Previous photo')}"><span dir="ltr">${EN ? '‹' : '›'}</span></button>
     <button type="button" class="gal-next" aria-label="${L('התמונה הבאה', 'Next photo')}"><span dir="ltr">${EN ? '›' : '‹'}</span></button>`;
   document.body.appendChild(box);
-  const big = box.querySelector('img'), count = box.querySelector('.gal-count');
+  const big = box.querySelector('img'), count = box.querySelector('.gal-count'), cap = box.querySelector('.gal-cap');
+  const showOf = id => id && typeof SHOWS !== 'undefined' && SHOWS.find(s => s.id === id);
   let cur = 0;
   const show = i => {
     cur = (i + list.length) % list.length;
-    big.src = file(cur, 1200); big.width = list[cur][0]; big.height = list[cur][1];
+    big.src = file(cur); big.width = list[cur][0]; big.height = list[cur][1];
+    const s = showOf(list[cur][2]);
+    cap.textContent = s ? capTitle(tr(s, 'title')) : '';
     count.textContent = `${cur + 1} / ${list.length}`;
-    new Image().src = file((cur + 1) % list.length, 1200);          // the next one is ready when asked for
+    new Image().src = file((cur + 1) % list.length);          // the next one is ready when asked for
   };
-  grid.addEventListener('click', e => { const t = e.target.closest('.gal-tile'); if (t) { show(+t.dataset.i); box.showModal(); } });
   box.querySelector('.gal-close').addEventListener('click', () => box.close());
   box.querySelector('.gal-prev').addEventListener('click', () => show(cur - 1));
   box.querySelector('.gal-next').addEventListener('click', () => show(cur + 1));
@@ -1327,4 +1346,44 @@ function renderGallery(el, list, dir) {
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) show(cur + ((dx < 0) === EN ? 1 : -1));
   });
+  return i => { show(i); box.showModal(); };
+}
+
+// Home after the festival: the 2026 photos in rows that drift sideways, in opposite directions, as the page scrolls.
+// Every photo keeps its own shape (no cropping – faces stay whole); a click opens it large.
+// Anything already inside el (the thank-you text) stays, after the first data-split rows.
+function renderPhotoRows(el) {
+  const list = window.ALBUM_2026;
+  if (!el || !list) return;
+  const file = (i, w) => `${ROOT}/images/album-2026/${String(i + 1).padStart(3, '0')}-${w}.webp`;
+  // deal the photos into rows so each row mixes shows
+  // the workshop-class photos show children up close: they stay in the album, not on the home page
+  const shown = list.map((p, i) => i).filter(i => list[i][2] !== 'workshops');
+  const ROWS = +el.dataset.rows || Math.min(5, Math.max(3, Math.round(shown.length / 10)));
+  const rows = Array.from({ length: ROWS }, () => []);
+  shown.forEach((i, k) => rows[k % ROWS].push(i));
+  const html = r => `<div class="pr-row">${r.map(i => `<button type="button" class="pr-tile" data-i="${i}" style="--ar:${list[i][0]}/${list[i][1]}" aria-label="${L('תמונה', 'Photo')} ${shown.indexOf(i) + 1} ${L('מתוך', 'of')} ${shown.length}"><img src="${file(i, 800)}" width="${list[i][0]}" height="${list[i][1]}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`;
+  const split = Math.min(ROWS, +el.dataset.split || ROWS);
+  el.insertAdjacentHTML('afterbegin', rows.slice(0, split).map(html).join(''));
+  el.insertAdjacentHTML('beforeend', rows.slice(split).map(html).join(''));
+  const open = photoBox(shown.map(i => list[i]), k => file(shown[k], 1600));
+  el.addEventListener('click', e => { const t = e.target.closest('.pr-tile'); if (t) open(shown.indexOf(+t.dataset.i)); });
+  const rowEls = [...el.querySelectorAll('.pr-row')];
+  if (reduceMotion) { el.classList.add('still'); return; }
+  let queued = false;
+  const move = () => {
+    queued = false;
+    rowEls.forEach((row, i) => {
+      const r = row.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      // each row travels its full width while it crosses the screen: 0 entering at the bottom … 1 leaving at the top
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      const room = Math.max(0, row.scrollWidth - el.clientWidth);
+      const x = i % 2 ? -room * (1 - p) : -room * p;
+      row.style.transform = `translateX(${x.toFixed(1)}px)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+  addEventListener('resize', move);
+  move();
 }
