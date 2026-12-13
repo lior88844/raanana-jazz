@@ -34,7 +34,7 @@ const ARROW = `<i class="arr" aria-hidden="true">${EN ? '→' : '←'}</i>`;
 const T = slug => SITE.tickets + slug;
 // after the festival no show or pass offers tickets, so no ticket button is drawn anywhere
 if (SITE.over) document.documentElement.classList.add('over');
-if (SITE.over) { SHOWS.forEach(s => { delete s.slug; }); DAYS.forEach(d => { delete d.pass; }); delete SITE.dayPass; delete SITE.fullPass; }
+if (SITE.over) { SHOWS.forEach(s => { delete s.slug; delete s.soldout; if (s.tags) s.tags = s.tags.filter(k => k !== 'soldout'); }); DAYS.forEach(d => { delete d.pass; }); delete SITE.dayPass; delete SITE.fullPass; }
 const ext = 'target="_blank" rel="noopener"';
 const dayOf = (id, list = DAYS) => list.find(d => d.id === id);
 const dayName = d => (EN ? d.name_en : 'יום ' + d.name);
@@ -47,14 +47,18 @@ const page = f => BASE + clean(f);
 // after the festival (SITE.over) the ticket buttons lead to the photos instead
 const CTA = () => SITE.over ? [page('festival-2026.html'), L('לתמונות מהפסטיבל', 'Festival photos')] : [page('tickets.html'), L('לרכישת כרטיסים', 'Buy tickets')];
 
-const NAV_MAIN = [
+// after the festival the side menu only leads to the festival archives
+const NAV_MAIN = SITE.over ? [
+  ['festival-2026.html', 'פסטיבל <span class="num">2026</span>', 'Festival <span class="num">2026</span>'],
+  ['festival-2025.html', 'פסטיבל <span class="num">2025</span>', 'Festival <span class="num">2025</span>'],
+] : [
   ['lineup.html', 'לוח הופעות', 'Line-up'],
   ['guide.html', 'מידע למבקרים', 'Visitor info'],
   ['festival-2026.html', 'מהדורות קודמות', 'Past Editions'],
   ['venue.html', 'המתחם', 'The Venue'],
   ['index.html#partners', 'שותפים', 'Partners'],
 ];
-const NAV_SUB = [
+const NAV_SUB = SITE.over ? [] : [
   ['about.html', 'אודות', 'About'],
   ['workshops.html', 'סדנאות', 'Workshops'],
   ...(SITE.over ? [] : [['tickets.html', 'כרטיסים ופסים', 'Tickets + Passes']]),
@@ -108,7 +112,7 @@ ${SITE.notice ? `<div class="notice"><span class="dot" aria-hidden="true"></span
   <button class="close" data-close aria-label="${L('סגירת תפריט', 'Close menu')}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <a href="${page('index.html')}"><img class="dlogo" src="${SITE.logoDark}" alt="${L('World Jazz Music – דף הבית', 'World Jazz Music – Home')}"></a>
   <div class="main">${NAV_MAIN.map(link).join('')}</div>
-  <div class="sub">${NAV_SUB.map(link).join('')}</div>
+  ${NAV_SUB.length ? `<div class="sub">${NAV_SUB.map(link).join('')}</div>` : ''}
   <div class="follow">
     ${langBtn('lang-switch drawer-lang')}
     <b>${L('עקבו אחרינו', 'Follow us')}</b>

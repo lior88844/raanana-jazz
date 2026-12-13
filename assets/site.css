@@ -1665,3 +1665,5 @@ html.a11y-still .t-strip { overflow-x: auto; }
 
 /* after the festival: no "my line-up" (stars, filter, hint) in the timetable */
 .over .tt-mine, .over .tt-show .star, .over .tt-hint { display: none !important; }
+/* digits stay in Rubik even where the menu uses the brush lettering */
+.drawer .main a .num { font-family: var(--display); }
